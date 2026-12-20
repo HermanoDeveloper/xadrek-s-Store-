@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Xarek's Store | Loja de vendas online</title>
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ================= NAVBAR PRINCIPAL ================= -->
+ <!-- NAVBAR -->
+  <header class="header">
+    <div class="navbar">
+      <!-- Botão Sidebar Esquerda -->
+      <button class="icon-btn" id="btnSidebar">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+
+      <!-- Centro: Logo + Pesquisa -->
+      <div class="brand-search">
+        <a href="index.html" class="brand">
+          <img src="assets/img/logo.png" alt="Xadrek's Store logo">
+          <span>Xadrek's Store</span>
+        </a>
+        <div class="search-box">
+          <input type="text" placeholder="O que você procura?">
+        </div>
+      </div>
+
+      <!-- Botão Notificações Direita -->
+      <button class="icon-btn notif" id="btnNotif">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6 6 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+        <span class="notif-dot"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ================= SIDEBARS ================= -->
+  <!-- Menu Lateral Esquerdo -->
+ <aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div>
+      <h2>Menu</h2>
+      <p>Loja de Vendas Online</p>
+    </div>
+    <button class="close-sidebar" id="btnSidebarClose" aria-label="Fechar menu">✕</button>
+  </div>
+  <nav>
+    <a href="index.html">
+      <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 10.5L12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-10.5z"/></svg></span>
+      <span>Início</span>
+    </a>
+    <a href="produto.html">
+      <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 6h16v12H4z" fill="none"/><path d="M21 5H3a1 1 0 0 0-1 1v2h20V6a1 1 0 0 0-1-1zm0 4H2v8a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1V9z"/></svg></span>
+      <span>Produtos</span>
+    </a>
+    <a href="#">
+      <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 4.5v4.2c0 5.1-3.3 9.8-9 12-5.7-2.2-9-6.9-9-12V7.5L12 3z"/></svg></span>
+      <span>Ofertas</span>
+    </a>
+    <a href="#">
+      <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm-8 8a6 6 0 0 1 12 0z"/></svg></span>
+      <span>Minha Conta</span>
+    </a>
+  </nav>
+</aside>
+
+  <!-- Menu Notificações Direito -->
+  <aside class="notifbar" id="notifbar" role="dialog" aria-modal="true" aria-labelledby="notifTitle">
+    <div class="notifbar-header">
+      <h2 id="notifTitle">Notificações</h2>
+      <button class="close-sidebar" id="btnNotifClose" aria-label="Fechar notificações">✕</button>
+    </div>
+    <div class="notifbar-content">
+      <div class="notif-item">🔥 20% OFF em eletrônicos hoje!</div>
+      <div class="notif-item">📦 Seu pedido #1234 foi enviado</div>
+    </div>
+  </aside>
+
+  <!-- Overlay para fechar os menus -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- ================= CAROUSEL / SLIDE ================= -->
+  <section class="slider-section">
+    <div class="carousel">
+      <div class="slides" id="slides">
+        <!-- Gerar 30 imagens -->
+        <img src="assets/img/foto-1.jpg" alt="Promo 1">
+        <img src="assets/img/foto-2.jpg" alt="Promo 2">
+        <img src="assets/img/foto-3.jpg" alt="Promo 3">
+        <img src="assets/img/foto-4.jpg" alt="Promo 4">
+        <img src="assets/img/foto-5.jpg" alt="Promo 5">
+        <img src="assets/img/foto-6.jpg" alt="Promo 6">
+        <img src="assets/img/foto-7.jpg" alt="Promo 7">
+        <img src="assets/img/foto-8.jpg" alt="Promo 8">
+        <img src="assets/img/foto-9.jpg" alt="Promo 9">
+        <img src="assets/img/foto-10.jpg" alt="Promo 10">
+        <img src="assets/img/foto-11.jpg" alt="Promo 11">
+        <img src="assets/img/foto-12.jpg" alt="Promo 12">
+        <img src="assets/img/foto-13.jpg" alt="Promo 13">
+        <img src="assets/img/foto-14.jpg" alt="Promo 14">
+        <img src="assets/img/foto-15.jpg" alt="Promo 15">
+        <img src="assets/img/foto-16.jpg" alt="Promo 16">
+        <img src="assets/img/foto-17.jpg" alt="Promo 17">
+        <img src="assets/img/foto-18.jpg" alt="Promo 18">
+        <img src="assets/img/foto-19.jpg" alt="Promo 19">
+        <img src="assets/img/foto-20.jpg" alt="Promo 20">
+        <img src="assets/img/foto-21.jpg" alt="Promo 21">
+        <img src="assets/img/foto-22.jpg" alt="Promo 22">
+        <img src="assets/img/foto-23.jpg" alt="Promo 23">
+        <img src="assets/img/foto-24.jpg" alt="Promo 24">
+        <img src="assets/img/foto-25.jpg" alt="Promo 25">
+        <img src="assets/img/foto-26.jpg" alt="Promo 26">
+        <img src="assets/img/foto-27.jpg" alt="Promo 27">
+        <img src="assets/img/foto-28.jpg" alt="Promo 28">
+        <img src="assets/img/foto-29.jpg" alt="Promo 29">
+        <img src="assets/img/foto-30.jpg" alt="Promo 30">
+      </div>
+
+      <!-- Botões de navegação -->
+      <button class="slider-btn prev" onclick="moverSlide(-1)" aria-label="Slide anterior">❮</button>
+      <button class="slider-btn next" onclick="moverSlide(1)" aria-label="Próximo slide">❯</button>
+
+      <!-- Indicadores -->
+      <div class="dots" id="dots"></div>
+    </div>
+  </section>
+
+  <!-- ================= NAVBAR DE CATEGORIAS ================= -->
+  <nav class="cat-nav">
+    <div class="cat-container">
+      <a href="#" data-category="tudo" class="active">Tudo</a>
+      <a href="#" data-category="roupas">Roupas</a>
+      <a href="#" data-category="eletronicos">Eletrônicos</a>
+      <a href="#" data-category="casa">Casa</a>
+      <a href="#" data-category="beleza">Beleza</a>
+      <a href="#" data-category="cosmeticos">Cosméticos</a>
+      <a href="#" data-category="acessorios">Acessórios</a>
+      <a href="#" data-category="calcado">Calçado</a>
+      <a href="#" data-category="esportes">Esportes</a>
+      <a href="#" data-category="brinquedos">Brinquedos</a>
+    </div>
+  </nav>
+
+  <!-- ================= CONTEÚDO PRINCIPAL ================= -->
+  <main class="container">
+    <h2>Produtos em Destaque</h2>
+    <!-- Aqui vão os produtos -->
+      <div class="product-grid" id="productGrid">
+    <!-- Os cards serão gerados pelo JS -->
+  </div>
+  </main>
+
+  <!-- JS -->
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+/* ================= GRADE DE PRODUTOS ================= */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); /* responsivo */
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.product-card {
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: flex;
+  flex-direction: column;
+}
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* Imagem */
+.product-img {
+  position: relative;
+  width: 100%;
+  padding-top: 100%; /* deixa quadrado 1:1 */
+  overflow: hidden;
+}
+.product-img img {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+
+/* Selo de desconto */
+.discount-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background: #e63946;
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 3px 6px;
+  border-radius: 4px;
+}
+
+/* Info */
+.product-info {
+  padding: 10px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-name {
+  font-size: 14px;
+  color: #333;
+  height: 40px; /* 2 linhas */
+  overflow: hidden;
+  line-clamp: 2;
+  -webkit-line-clamp: 2;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  margin-bottom: 8px;
+}
+
+.product-prices {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.price-now {
+  font-size: 18px;
+  font-weight: bold;
+  color: #e63946; /* vermelho preço */
+}
+
+.price-old {
+  font-size: 12px;
+  color: #999;
+  text-decoration: line-through;
+}
+
+/* Botões */
+.product-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.btn {
+  flex: 1;
+  padding: 8px;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-cart {
+  background: #fff;
+  color: #4f46e5;
+  border: 1px solid #4f46e5;
+}
+.btn-cart:hover {
+  background: #f0f0ff;
+}
+
+.btn-buy {
+  background: #4f46e5;
+  color: white;
+}
+.btn-buy:hover {
+  background: #4338ca;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr); /* 2 colunas no mobile */
+    gap: 10px;
+  }
+  .price-now { font-size: 16px; }
+}
