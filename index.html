@@ -3,137 +3,232 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Xarek's Store | Loja de vendas online</title>
+  <title>Xadrek's Store | Loja de vendas online</title>
   <meta name="description" content="Loja de vendas online">
   <meta property="og:title" content="Xadrek's Store">
   <meta property="og:description" content="Loja de vendas online">
-  
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Theme init (evita flash ao recarregar) -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('xadrek_theme');
+        var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+      } catch (e) {}
+    })();
+  </script>
+
   <!-- CSS -->
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=20261222">
 </head>
 <body>
 
   <!-- ================= NAVBAR PRINCIPAL ================= -->
- <!-- NAVBAR -->
-  <header class="header">
+  <header class="header" id="siteHeader">
     <div class="navbar">
-      <!-- Botão Sidebar Esquerda -->
-      <button class="icon-btn" id="btnSidebar">
-        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
-      </button>
+      <div class="nav-left">
+        <button class="icon-btn" id="btnSidebar" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="sidebar">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 7h16M4 12h16M4 17h12"/>
+          </svg>
+        </button>
 
-      <!-- Centro: Logo + Pesquisa -->
-      <div class="brand-search">
-        <a href="index.html" class="brand">
-          <img src="assets/img/logo.png" alt="Xadrek's Store logo">
-          <span>Xadrek's Store</span>
+        <a href="index.html" class="brand" aria-label="Xadrek's Store — Início">
+          <span class="brand-mark" aria-hidden="true">
+            <img src="assets/img/logo.png" alt="">
+          </span>
+          <span class="brand-name">Xadrek's <span>Store</span></span>
         </a>
-        <div class="search-box">
-          <input type="text" placeholder="O que você procura?">
-        </div>
       </div>
 
-      <!-- Botão Notificações Direita -->
-      <button class="icon-btn notif" id="btnNotif">
-        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6 6 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
-        <span class="notif-dot"></span>
-      </button>
+      <div class="search-box" id="searchBox" role="search">
+        <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" stroke-width="1.8"/>
+          <path stroke-linecap="round" stroke-width="1.8" d="M20 20l-3.5-3.5"/>
+        </svg>
+        <input type="search" id="searchInput" placeholder="O que você procura?" aria-label="Buscar produtos" autocomplete="off">
+        <button class="search-clear" id="btnSearchClear" type="button" aria-label="Limpar busca" hidden>
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 6l12 12M18 6L6 18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="nav-actions">
+        <button class="icon-btn search-toggle" id="btnSearchToggle" type="button" aria-label="Buscar produtos" aria-expanded="false" aria-controls="searchBox">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" stroke-width="1.8"/>
+            <path stroke-linecap="round" stroke-width="1.8" d="M20 20l-3.5-3.5"/>
+          </svg>
+        </button>
+
+        <button class="icon-btn notif" id="btnNotif" type="button" aria-label="Notificações" aria-haspopup="dialog" aria-controls="notifbar">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6 6 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+          </svg>
+          <span class="notif-dot" id="notifDot" aria-hidden="true"></span>
+        </button>
+
+        <button class="icon-btn cart-btn" id="btnCart" type="button" aria-label="Meu carrinho" aria-expanded="false" aria-controls="cartDrawer">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 4h2l2.4 11.2a1 1 0 001 .8h9.2a1 1 0 001-.76L20.5 8H6.2"/>
+            <circle cx="9.5" cy="19.5" r="1.25" fill="currentColor" stroke="none"/>
+            <circle cx="17.5" cy="19.5" r="1.25" fill="currentColor" stroke="none"/>
+          </svg>
+          <span class="cart-badge" id="cartCount" hidden>0</span>
+        </button>
+      </div>
     </div>
   </header>
 
   <!-- ================= SIDEBARS ================= -->
-  <!-- Menu Lateral Esquerdo -->
- <aside class="sidebar" id="sidebar">
-  <div class="sidebar-header">
-    <div>
-      <h2>Menu</h2>
-      <p>Loja de Vendas Online</p>
+  <aside class="sidebar" id="sidebar" aria-label="Menu principal">
+    <div class="sidebar-header">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="assets/img/logo.png" alt="">
+        </span>
+        <span class="brand-name">Xadrek's <span>Store</span></span>
+      </a>
+      <button class="close-sidebar" id="btnSidebarClose" type="button" aria-label="Fechar menu">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
     </div>
-    <button class="close-sidebar" id="btnSidebarClose" aria-label="Fechar menu">✕</button>
-  </div>
-  <nav>
-    <a href="index.html">
-      <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 10.5L12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-10.5z"/></svg></span>
-      <span>Início</span>
-    </a>
-    <a href="produto.html">
-      <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 6h16v12H4z" fill="none"/><path d="M21 5H3a1 1 0 0 0-1 1v2h20V6a1 1 0 0 0-1-1zm0 4H2v8a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1V9z"/></svg></span>
-      <span>Produtos</span>
-    </a>
-    <a href="#">
-      <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 4.5v4.2c0 5.1-3.3 9.8-9 12-5.7-2.2-9-6.9-9-12V7.5L12 3z"/></svg></span>
-      <span>Ofertas</span>
-    </a>
-    <a href="#">
-      <span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm-8 8a6 6 0 0 1 12 0z"/></svg></span>
-      <span>Minha Conta</span>
-    </a>
-  </nav>
-</aside>
+    <nav>
+      <a href="index.html" class="is-active">
+        <span class="menu-icon" aria-hidden="true"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/></svg></span>
+        <span>Início</span>
+      </a>
+      <div class="sidebar-group">
+        <button class="sidebar-group-toggle" id="btnSidebarCats" type="button" aria-expanded="false" aria-controls="sidebarCatList">
+          <span class="menu-icon" aria-hidden="true"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5" stroke-width="1.8"/><rect x="13" y="4" width="7" height="7" rx="1.5" stroke-width="1.8"/><rect x="4" y="13" width="7" height="7" rx="1.5" stroke-width="1.8"/><rect x="13" y="13" width="7" height="7" rx="1.5" stroke-width="1.8"/></svg></span>
+          <span class="sidebar-group-label">Categorias</span>
+          <svg class="sidebar-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 9l6 6 6-6"/>
+          </svg>
+        </button>
+        <div class="sidebar-sublist" id="sidebarCatList" hidden>
+          <button type="button" data-sidebar-category="tudo" class="is-active">Tudo</button>
+          <button type="button" data-sidebar-category="roupas">Roupas</button>
+          <button type="button" data-sidebar-category="eletronicos">Eletrônicos</button>
+          <button type="button" data-sidebar-category="casa">Casa</button>
+          <button type="button" data-sidebar-category="beleza">Beleza</button>
+          <button type="button" data-sidebar-category="cosmeticos">Cosméticos</button>
+          <button type="button" data-sidebar-category="acessorios">Acessórios</button>
+          <button type="button" data-sidebar-category="calcado">Calçado</button>
+          <button type="button" data-sidebar-category="esportes">Esportes</button>
+          <button type="button" data-sidebar-category="brinquedos">Brinquedos</button>
+        </div>
+      </div>
+      <a href="carrinho.html" data-open-cart>
+        <span class="menu-icon" aria-hidden="true"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 4h2l2.4 11.2a1 1 0 001 .8h9.2a1 1 0 001-.76L20.5 8H6.2"/><circle cx="9.5" cy="19.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="17.5" cy="19.5" r="1.2" fill="currentColor" stroke="none"/></svg></span>
+        <span>Carrinho</span>
+      </a>
+      <a href="login.html">
+        <span class="menu-icon" aria-hidden="true"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" stroke-width="1.8"/><path stroke-linecap="round" stroke-width="1.8" d="M4.5 20a7.5 7.5 0 0115 0"/></svg></span>
+        <span>Minha Conta</span>
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <button type="button" class="theme-toggle" id="btnThemeToggle" role="switch" aria-checked="false" aria-label="Alternar modo escuro">
+        <span class="theme-toggle-info">
+          <span class="theme-icon" aria-hidden="true">
+            <svg class="icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/>
+            </svg>
+            <svg class="icon-sun" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4" stroke-width="1.8"/>
+              <path stroke-linecap="round" stroke-width="1.8" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
+            </svg>
+          </span>
+          <span id="themeToggleLabel">Modo escuro</span>
+        </span>
+        <span class="theme-switch" aria-hidden="true">
+          <span class="theme-switch-thumb"></span>
+        </span>
+      </button>
+      <p class="sidebar-footer-note">Loja de vendas online</p>
+    </div>
+  </aside>
 
-  <!-- Menu Notificações Direito -->
+  <!-- Menu Notificações -->
   <aside class="notifbar" id="notifbar" role="dialog" aria-modal="true" aria-labelledby="notifTitle">
     <div class="notifbar-header">
-      <h2 id="notifTitle">Notificações</h2>
-      <button class="close-sidebar" id="btnNotifClose" aria-label="Fechar notificações">✕</button>
+      <div>
+        <h2 id="notifTitle">Notificações</h2>
+        <p class="notif-subtitle">Atualizações e ofertas da loja</p>
+      </div>
+      <button class="close-sidebar" id="btnNotifClose" type="button" aria-label="Fechar notificações">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
     </div>
     <div class="notifbar-content">
-      <div class="notif-item">🔥 20% OFF em eletrônicos hoje!</div>
-      <div class="notif-item">📦 Seu pedido #1234 foi enviado</div>
+      <div class="notif-item">
+        <span class="notif-icon" aria-hidden="true">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><circle cx="7" cy="7" r="1.5" fill="currentColor" stroke="none"/></svg>
+        </span>
+        <div>
+          <strong>20% OFF em eletrônicos hoje</strong>
+          <span>Aproveite os descontos selecionados</span>
+        </div>
+      </div>
+      <div class="notif-item">
+        <span class="notif-icon" aria-hidden="true">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 8l-9-5-9 5m18 0l-9 5m9-5v8l-9 5m-9-13l9 5m-9-5v8l9 5m0-8v8"/></svg>
+        </span>
+        <div>
+          <strong>Seu pedido #1234 foi enviado</strong>
+          <span>Acompanhe na área da sua conta</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Sidebar Direita: Carrinho -->
+  <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="cart-header">
+      <div>
+        <h2 id="cartTitle">Meu Carrinho</h2>
+        <p class="cart-subtitle" id="cartSubtitle">Nenhum item selecionado</p>
+      </div>
+      <button class="close-sidebar" id="btnCartClose" type="button" aria-label="Fechar carrinho">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="cart-body" id="cartBody">
+      <!-- Itens renderizados pelo JS -->
+    </div>
+    <div class="cart-footer" id="cartFooter" hidden>
+      <div class="cart-summary-row" id="cartSavingsRow" hidden>
+        <span>Desconto</span>
+        <span class="cart-savings" id="cartSavings">0,00 MT</span>
+      </div>
+      <div class="cart-summary-row cart-total-row">
+        <span>Total</span>
+        <strong id="cartTotal">0,00 MT</strong>
+      </div>
+      <button type="button" class="cart-checkout-btn" id="btnCheckout">Finalizar compra</button>
+      <button type="button" class="cart-clear-btn" id="btnClearCart">Limpar carrinho</button>
     </div>
   </aside>
 
   <!-- Overlay para fechar os menus -->
   <div class="overlay" id="overlay"></div>
 
-  <!-- ================= CAROUSEL / SLIDE ================= -->
-  <section class="slider-section">
-    <div class="carousel">
-      <div class="slides" id="slides">
-        <!-- Gerar 30 imagens -->
-        <img src="assets/img/foto-1.jpg" alt="Promo 1">
-        <img src="assets/img/foto-2.jpg" alt="Promo 2">
-        <img src="assets/img/foto-3.jpg" alt="Promo 3">
-        <img src="assets/img/foto-4.jpg" alt="Promo 4">
-        <img src="assets/img/foto-5.jpg" alt="Promo 5">
-        <img src="assets/img/foto-6.jpg" alt="Promo 6">
-        <img src="assets/img/foto-7.jpg" alt="Promo 7">
-        <img src="assets/img/foto-8.jpg" alt="Promo 8">
-        <img src="assets/img/foto-9.jpg" alt="Promo 9">
-        <img src="assets/img/foto-10.jpg" alt="Promo 10">
-        <img src="assets/img/foto-11.jpg" alt="Promo 11">
-        <img src="assets/img/foto-12.jpg" alt="Promo 12">
-        <img src="assets/img/foto-13.jpg" alt="Promo 13">
-        <img src="assets/img/foto-14.jpg" alt="Promo 14">
-        <img src="assets/img/foto-15.jpg" alt="Promo 15">
-        <img src="assets/img/foto-16.jpg" alt="Promo 16">
-        <img src="assets/img/foto-17.jpg" alt="Promo 17">
-        <img src="assets/img/foto-18.jpg" alt="Promo 18">
-        <img src="assets/img/foto-19.jpg" alt="Promo 19">
-        <img src="assets/img/foto-20.jpg" alt="Promo 20">
-        <img src="assets/img/foto-21.jpg" alt="Promo 21">
-        <img src="assets/img/foto-22.jpg" alt="Promo 22">
-        <img src="assets/img/foto-23.jpg" alt="Promo 23">
-        <img src="assets/img/foto-24.jpg" alt="Promo 24">
-        <img src="assets/img/foto-25.jpg" alt="Promo 25">
-        <img src="assets/img/foto-26.jpg" alt="Promo 26">
-        <img src="assets/img/foto-27.jpg" alt="Promo 27">
-        <img src="assets/img/foto-28.jpg" alt="Promo 28">
-        <img src="assets/img/foto-29.jpg" alt="Promo 29">
-        <img src="assets/img/foto-30.jpg" alt="Promo 30">
-      </div>
-
-      <!-- Botões de navegação -->
-      <button class="slider-btn prev" onclick="moverSlide(-1)" aria-label="Slide anterior">❮</button>
-      <button class="slider-btn next" onclick="moverSlide(1)" aria-label="Próximo slide">❯</button>
-
-      <!-- Indicadores -->
-      <div class="dots" id="dots"></div>
-    </div>
-  </section>
-
   <!-- ================= NAVBAR DE CATEGORIAS ================= -->
-  <nav class="cat-nav">
+  <nav class="cat-nav" aria-label="Categorias de produtos">
     <div class="cat-container">
       <a href="#" data-category="tudo" class="active">Tudo</a>
       <a href="#" data-category="roupas">Roupas</a>
@@ -148,16 +243,71 @@
     </div>
   </nav>
 
+  <!-- ================= CAROUSEL / SLIDE ================= -->
+  <section class="slider-section" aria-label="Produtos em destaque">
+    <div class="carousel">
+      <div class="slides" id="slides" aria-live="polite">
+        <!-- Os anúncios de produtos serão gerados pelo JS conforme a categoria -->
+      </div>
+
+      <!-- Botões de navegação -->
+      <button class="slider-btn prev" type="button" onclick="moverSlide(-1)" aria-label="Slide anterior">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+      </button>
+      <button class="slider-btn next" type="button" onclick="moverSlide(1)" aria-label="Próximo slide">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+      </button>
+
+      <!-- Indicadores -->
+      <div class="dots" id="dots" role="tablist" aria-label="Slides"></div>
+    </div>
+  </section>
+
+  <!-- ================= DESCOBERTAS: RECOMENDADOS, HISTÓRICO & OFERTAS ================= -->
+  <section class="showcase-section" id="showcaseSection" aria-label="Sugestões personalizadas">
+    <div class="showcase-grid" id="showcaseGrid">
+      <!-- Os 3 cards são gerados pelo JS -->
+    </div>
+  </section>
+
   <!-- ================= CONTEÚDO PRINCIPAL ================= -->
   <main class="container">
-    <h2>Produtos em Destaque</h2>
+    <h2 id="sectionTitle">Produtos em Destaque</h2>
     <!-- Aqui vão os produtos -->
-      <div class="product-grid" id="productGrid">
-    <!-- Os cards serão gerados pelo JS -->
-  </div>
+    <div class="product-grid" id="productGrid">
+      <!-- Os cards serão gerados pelo JS -->
+    </div>
   </main>
 
+  <!-- ================= MODAL DE VISUALIZAÇÃO RÁPIDA ================= -->
+  <div class="qv-modal" id="quickViewModal" role="dialog" aria-modal="true" aria-labelledby="qvTitle" hidden>
+    <div class="qv-dialog">
+      <button type="button" class="close-sidebar qv-close" id="btnQvClose" aria-label="Fechar detalhes">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+      <div class="qv-media">
+        <img id="qvImg" src="" alt="">
+        <span class="discount-badge" id="qvDiscount"></span>
+      </div>
+      <div class="qv-content">
+        <span class="qv-category" id="qvCategory"></span>
+        <h2 class="qv-title" id="qvTitle"></h2>
+        <p class="qv-desc" id="qvDesc"></p>
+        <div class="qv-prices">
+          <span class="qv-price-now" id="qvPriceNow"></span>
+          <span class="qv-price-old" id="qvPriceOld"></span>
+        </div>
+        <div class="qv-actions">
+          <button type="button" class="slide-btn-primary" id="qvBuyNow">Comprar agora</button>
+          <button type="button" class="slide-btn-secondary" id="qvAddCart">Adicionar ao carrinho</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- JS -->
-  <script src="js/script.js"></script>
+  <script src="js/script.js?v=20261221"></script>
 </body>
 </html>
